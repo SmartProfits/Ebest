@@ -1,564 +1,826 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2026 Universe - E-Best</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background-color: #000000;
-            font-family: 'Arial', sans-serif;
-            touch-action: none; 
-        }
-
-        #canvas-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            z-index: 1;
-        }
-
-        /* 提示文字 */
-        #instruction {
-            position: absolute;
-            bottom: 30px;
-            width: 100%;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.6);
-            pointer-events: none;
-            font-size: 14px;
-            letter-spacing: 2px;
-            z-index: 2;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 0.4; }
-            50% { opacity: 1; }
-            100% { opacity: 0.4; }
-        }
-
-        /* --- 名字标签样式 --- */
-        .floating-name {
-            position: absolute;
-            top: 0;
-            left: 0;
-            padding: 6px 14px;
-            background: rgba(0, 0, 0, 0.6); 
-            border: 1px solid rgba(255, 105, 180, 0.5);
-            color: #fff;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            pointer-events: auto; 
-            user-select: none;
-            text-shadow: 0 0 5px #FF1493;
-            box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
-            white-space: nowrap;
-            opacity: 0; /* 初始隐藏 */
-            transition: opacity 1s ease;
-            z-index: 10;
-            transform: translate(-50%, -50%); 
-        }
-
-        .floating-name:active {
-            background: #FF1493;
-            color: white;
-            z-index: 20;
-        }
-
-        /* --- 弹窗样式 --- */
-        #modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 100;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(5px);
-        }
-
-        #modal-box {
-            background: linear-gradient(135deg, #2b1020, #000000);
-            border: 2px solid #FF1493;
-            width: 80%;
-            max-width: 350px;
-            padding: 30px;
-            border-radius: 20px;
-            text-align: center;
-            color: white;
-            box-shadow: 0 0 40px rgba(255, 20, 147, 0.6);
-            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        #modal-text {
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        .highlight-name {
-            color: #FF69B4;
-            font-weight: bold;
-            font-size: 26px;
-            display: block;
-            margin-bottom: 15px;
-            text-shadow: 0 0 10px #FF69B4;
-        }
-
-        #close-btn {
-            background: linear-gradient(90deg, #FF1493, #FF69B4);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.5); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        /* 加载中提示 */
-        #loading {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #FF1493;
-            font-size: 12px;
-            z-index: 5;
-            pointer-events: none;
-            display: block;
-        }
-
-    </style>
-    <!-- 引入 Three.js 核心 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- 引入字体加载器和文本几何体 -->
-    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
-    <script src="https://unpkg.com/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
-</head>
-<body>
-
-    <div id="instruction">点击变形 (Tap to Morph)</div>
-    <div id="loading">Loading 3D Font...</div>
+    <title>Cabutan Ang Pau</title>
     
-    <!-- 弹窗 -->
-    <div id="modal-overlay">
-        <div id="modal-box">
-            <div id="modal-text"></div>
-            <button id="close-btn" onclick="closeModal()">Close</button>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 自定义动画样式 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* 动画定义 */
+        @keyframes intense-heartbeat {
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(250,204,21,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(250,204,21,0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 10px rgba(250,204,21,0.5); }
+        }
+        @keyframes flash-bg {
+            0%, 100% { background-color: rgb(185 28 28); }
+            50% { background-color: rgb(220 38 38); }
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .animate-intense-heartbeat { animation: intense-heartbeat 0.6s ease-in-out infinite; }
+        .animate-flash-bg { animation: flash-bg 0.5s infinite; }
+        .animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        
+        /* 隐藏滚动条 */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 解决手机高度问题 */
+        .h-dvh { height: 100dvh; }
+    </style>
+</head>
+<body class="bg-red-600 text-white overflow-hidden h-dvh flex flex-col items-center">
+
+    <!-- 背景装饰 -->
+    <div id="bg-pattern" class="absolute top-0 left-0 w-full overflow-hidden leading-none z-0 opacity-20 pointer-events-none transition-opacity duration-300">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-24 fill-yellow-300">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="relative z-10 w-full max-w-md flex flex-col h-full px-4 pt-6 pb-4">
+        
+        <!-- 顶部标题 -->
+        <div class="text-center shrink-0 mb-4">
+            <div class="inline-flex items-center justify-center p-2 bg-yellow-400 text-red-700 rounded-full mb-2 shadow-md border border-yellow-200">
+                <i data-lucide="gift" class="w-6 h-6"></i>
+            </div>
+            <h1 class="text-2xl font-extrabold tracking-wider text-yellow-300 drop-shadow-md uppercase">
+                Cabutan Ang Pau
+            </h1>
+        </div>
+
+        <!-- 0. 游戏选择界面 (Game Selection Screen) -->
+        <div id="game-selection-screen" class="flex-1 flex flex-col justify-center animate-pop-in">
+            <div class="bg-red-800/80 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-red-400 text-center">
+                <h2 class="text-xl font-bold mb-6 text-yellow-300">Pilih Mod Permainan</h2>
+                
+                <div class="space-y-4">
+                    <button onclick="showCreateGame()" class="w-full py-4 bg-gradient-to-r from-yellow-400 to-yellow-500 active:scale-95 text-red-900 font-bold text-lg rounded-full shadow-lg flex items-center justify-center gap-2 transition-transform">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <span>Cipta Permainan</span>
+                    </button>
+                    
+                    <button onclick="showJoinGame()" class="w-full py-4 bg-gradient-to-r from-red-500 to-red-600 active:scale-95 text-white font-bold text-lg rounded-full shadow-lg flex items-center justify-center gap-2 transition-transform border border-red-400">
+                        <i data-lucide="log-in" class="w-5 h-5"></i>
+                        <span>Sertai Permainan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 0.1. 创建游戏界面 (Create Game Screen) -->
+        <div id="create-game-screen" class="hidden flex-1 flex flex-col justify-center animate-pop-in">
+            <div class="bg-red-800/80 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-red-400 text-center">
+                <h2 class="text-xl font-bold mb-4 text-yellow-300">Cipta Permainan Baru</h2>
+                
+                <div class="mb-6">
+                    <label class="block text-red-200 text-sm mb-2 text-left">Kata Laluan Permainan</label>
+                    <input type="text" id="create-password" placeholder="Masukkan kata laluan" class="w-full px-4 py-3 bg-red-900/60 border border-red-400 rounded-xl text-white font-bold text-lg focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400">
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="backToSelection()" class="flex-1 py-3 bg-red-700 active:scale-95 text-white font-bold rounded-xl shadow-lg transition-transform">
+                        Kembali
+                    </button>
+                    <button id="create-btn" onclick="createGame()" class="flex-1 py-3 bg-gradient-to-r from-yellow-400 to-yellow-500 active:scale-95 text-red-900 font-bold rounded-xl shadow-lg transition-transform">
+                        Cipta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 0.2. 加入游戏界面 (Join Game Screen) -->
+        <div id="join-game-screen" class="hidden flex-1 flex flex-col justify-center animate-pop-in">
+            <div class="bg-red-800/80 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-red-400 text-center">
+                <h2 class="text-xl font-bold mb-4 text-yellow-300">Sertai Permainan</h2>
+                
+                <div class="mb-6">
+                    <label class="block text-red-200 text-sm mb-2 text-left">Masukkan Kata Laluan</label>
+                    <input type="text" id="join-password" placeholder="Kata laluan permainan" class="w-full px-4 py-3 bg-red-900/60 border border-red-400 rounded-xl text-white font-bold text-lg focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400">
+                    <p id="join-error" class="hidden text-yellow-400 text-xs mt-2">Kata laluan tidak betul!</p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="backToSelection()" class="flex-1 py-3 bg-red-700 active:scale-95 text-white font-bold rounded-xl shadow-lg transition-transform">
+                        Kembali
+                    </button>
+                    <button onclick="joinGame()" class="flex-1 py-3 bg-gradient-to-r from-yellow-400 to-yellow-500 active:scale-95 text-red-900 font-bold rounded-xl shadow-lg transition-transform">
+                        Sertai
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. 准备界面 (Start Screen) -->
+        <div id="start-screen" class="hidden flex-1 flex flex-col justify-center animate-pop-in">
+            <div class="bg-red-800/80 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-red-400 text-center">
+                <h2 class="text-xl font-bold mb-6 text-yellow-300">Sedia Untuk Bermula?</h2>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-red-900/50 p-4 rounded-2xl">
+                        <p class="text-red-200 text-xs mb-1">Jumlah</p>
+                        <p class="text-3xl font-bold text-white">RM <span id="display-total">320</span></p>
+                    </div>
+                    <div class="bg-red-900/50 p-4 rounded-2xl">
+                        <p class="text-red-200 text-xs mb-1">Peserta</p>
+                        <p class="text-3xl font-bold text-white"><span id="display-people">16</span></p>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-yellow-400 to-yellow-500 active:scale-95 text-red-900 font-bold text-lg rounded-full shadow-lg flex items-center justify-center gap-2 transition-transform">
+                    <i data-lucide="coins" class="w-5 h-5"></i>
+                    <span>Mula Sekarang</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. 游戏界面 (Game Screen) -->
+        <div id="game-screen" class="hidden flex-col h-full overflow-hidden">
+            
+            <!-- 上半部：操作区 -->
+            <div id="action-card" class="shrink-0 bg-gradient-to-b from-red-700 to-red-800 border-red-500 rounded-2xl p-5 shadow-lg border relative transition-all duration-300 mb-4">
+                
+                <!-- 结束状态显示 -->
+                <div id="finished-view" class="hidden text-center py-4">
+                    <div class="flex justify-center mb-2">
+                        <i data-lucide="party-popper" class="w-10 h-10 text-yellow-400 animate-bounce"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-yellow-300">Selesai!</h3>
+                    <p class="text-red-200 text-sm">Semua Ang Pau telah diagihkan</p>
+                </div>
+
+                <!-- 抽奖状态显示 -->
+                <div id="playing-view" class="text-center">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-200 text-xs font-medium uppercase tracking-wide">Pilih Nama</span>
+                        <span class="text-xs font-bold px-2 py-1 bg-black/20 rounded-lg text-yellow-300">
+                            Baki: <span id="remain-count">0</span>
+                        </span>
+                    </div>
+
+                    <!-- 名字选择器 -->
+                    <div class="relative mb-6">
+                        <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                            <i data-lucide="user" class="w-5 h-5 text-red-300"></i>
+                        </div>
+                        <select id="name-selector" onchange="clearError()" class="block w-full pl-10 pr-10 py-3 bg-red-900/60 border border-red-400 rounded-xl text-white font-bold text-lg focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 appearance-none transition-colors">
+                            <option value="" disabled selected>Siapa anda?</option>
+                            <!-- 选项由 JS 生成 -->
+                        </select>
+                        <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-red-300"></i>
+                        </div>
+                    </div>
+
+                    <!-- 错误提示 -->
+                    <div id="error-msg" class="hidden absolute left-0 right-0 top-16 flex justify-center z-20">
+                       <p class="text-xs bg-yellow-400 text-red-800 px-3 py-1 rounded-full font-bold shadow-sm animate-bounce">Sila pilih nama!</p>
+                    </div>
+
+                    <!-- 开红包按钮 -->
+                    <button id="open-btn" onclick="openEnvelope()" class="w-24 h-24 mx-auto rounded-full flex items-center justify-center transition-all duration-200 bg-gradient-to-b from-yellow-300 to-yellow-500 shadow-[0_0_30px_rgba(250,204,21,0.5)] active:scale-90 border-4 border-yellow-200">
+                        <span class="text-xl font-bold text-red-800 uppercase">Buka</span>
+                    </button>
+                    <!-- 滚动数字显示的容器 (隐藏直到点击) -->
+                    <div id="rolling-display" class="hidden w-24 h-24 mx-auto bg-yellow-300 rounded-full items-center justify-center border-4 border-white shadow-[0_0_40px_rgba(250,204,21,0.8)] scale-110">
+                        <span id="rolling-num" class="text-3xl font-black text-red-700 tabular-nums">88</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下半部：列表区 -->
+            <div class="flex-1 min-h-0 bg-white/95 rounded-t-2xl shadow-2xl flex flex-col animate-pop-in relative z-0">
+                <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-white rounded-t-2xl sticky top-0 z-10 shadow-sm">
+                    <h3 class="text-sm font-bold text-gray-800 flex items-center">
+                        Rekod <span id="record-count" class="ml-2 text-[10px] text-white bg-gray-400 px-2 py-0.5 rounded-full">0/16</span>
+                    </h3>
+                    <span class="text-xs font-medium text-red-600 bg-red-50 px-2 py-1 rounded">
+                        Total: RM <span id="distributed-amount">0</span>
+                    </span>
+                </div>
+
+                <!-- 列表容器 -->
+                <ul id="record-list" class="flex-1 overflow-y-auto p-2 space-y-2 hide-scrollbar">
+                    <li class="text-center text-gray-400 text-sm italic mt-10">Belum ada rekod...</li>
+                </ul>
+                
+                <!-- 底部重置 -->
+                <div class="p-3 border-t border-gray-100 bg-gray-50 rounded-b-none text-center">
+                    <button id="reset-btn" onclick="resetGame()" class="hidden text-gray-400 hover:text-red-500 text-xs font-medium inline-flex items-center">
+                        <i data-lucide="refresh-cw" class="w-3 h-3 mr-1"></i> Mula Semula
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- 存放名字 DOM 的容器 -->
-    <div id="names-layer"></div>
-
-    <div id="canvas-container"></div>
-
-    <script>
-        // --- 名字数据 ---
-        const names = [
-            "Khadijah", "Alliyah", "Anna", "Khalila", 
-            "Azreana", "BIBI", "Dayang", "Nuha", 
-            "Aishyah", "Syuhada", "Shafiqa", "Rinie", 
-            "Nurwaty", "Krys", "Mashita"
-        ];
-
-        // --- 核心变量 ---
-        let scene, camera, renderer;
-        let rootGroup; 
-        let particles, particleGeometry;
-        let solidTextMesh = null; // 存放立体字网格
-        let nameObjects = []; 
-
-        // 动画变量
-        let spherePositions;
-        let isExploded = false;
+    <!-- 结果弹窗 (Modal) -->
+    <div id="result-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
         
-        // 交互
-        let isDragging = false;
-        let previousMousePosition = { x: 0, y: 0 };
-        let touchStartTime = 0;
+        <div class="relative w-full max-w-[320px] bg-gradient-to-b from-red-600 to-red-800 rounded-3xl p-6 text-center shadow-2xl border-4 border-yellow-400 animate-pop-in">
+            <button onclick="closeModal()" class="absolute top-3 right-3 text-red-200 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
 
-        // --- 弹窗功能 ---
-        function showGreeting(name) {
-            const modal = document.getElementById('modal-overlay');
-            const textEl = document.getElementById('modal-text');
-            modal.style.display = 'flex';
-            
-            textEl.innerHTML = `
-                <span class="highlight-name">Hello ${name},</span>
-                <div style="font-size: 20px; color: #eee;">
-                    I'm Mark wish you all the best in 2026
+            <div class="absolute -top-12 left-1/2 -translate-x-1/2">
+               <div class="bg-yellow-400 rounded-full p-3 shadow-lg border-4 border-red-600">
+                 <i data-lucide="party-popper" class="w-10 h-10 text-red-700"></i>
+               </div>
+            </div>
+
+            <div class="pt-8">
+                <p class="text-yellow-300 font-bold text-lg mb-1">TAHNIAH!</p>
+                <h2 id="modal-name" class="text-2xl font-black text-white mb-6 truncate px-2">Nama</h2>
+                
+                <div class="bg-white/10 rounded-2xl p-6 mb-6 backdrop-blur-md border border-red-500/50">
+                    <p class="text-red-200 text-xs mb-1 uppercase tracking-widest">Anda Dapat</p>
+                    <div class="text-yellow-400 font-black drop-shadow-sm flex items-baseline justify-center">
+                        <span class="text-3xl mr-1">RM</span>
+                        <span id="modal-amount" class="text-7xl leading-none">0</span>
+                    </div>
                 </div>
-            `;
+
+                <button onclick="closeModal()" class="w-full py-3 bg-yellow-400 text-red-900 font-bold rounded-xl shadow-lg active:scale-95 transition-transform">
+                    Terima Kasih
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, get, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfYSHk8S-AMCEMxsAG3Mm_XgVeFscHEjo",
+            authDomain: "angpao-d470d.firebaseapp.com",
+            databaseURL: "https://angpao-d470d-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "angpao-d470d",
+            storageBucket: "angpao-d470d.firebasestorage.app",
+            messagingSenderId: "106689695986",
+            appId: "1:106689695986:web:5efe6e13fdd4931099806b",
+            measurementId: "G-SFTQ9TVV9S"
+        };
+
+        // Initialize Firebase
+        try {
+            const app = initializeApp(firebaseConfig);
+            const database = getDatabase(app);
+            const analytics = getAnalytics(app);
+
+            // 将 Firebase 函数暴露到全局
+            window.firebaseDB = { database, ref, set, get, push, onValue, update, remove };
+            
+            console.log('✅ Firebase 初始化成功');
+            console.log('Database URL:', firebaseConfig.databaseURL);
+        } catch (error) {
+            console.error('❌ Firebase 初始化失败:', error);
+            window.firebaseDB = null;
+        }
+    </script>
+
+    <!-- 逻辑脚本 -->
+    <script>
+        // --- 配置数据 ---
+        const ALL_NAMES = [
+            'Anna', 'Aina', 'Khalila', 'Nuha', 'Aisyah', 'Aisyah M', 
+            'Mashita', 'Syafiqah', 'Azreana', 'Bibi', 'Dayang', 
+            'Hany', 'Rinie', 'Krys', 'BiBi', 'Aliyyah'
+        ];
+        const TOTAL_AMOUNT = 320;
+        const TOTAL_PEOPLE = ALL_NAMES.length;
+
+        // --- 状态变量 ---
+        let envelopes = [];
+        let openedRecords = [];
+        let isOpening = false;
+        let rollInterval = null;
+        let currentGameId = null;
+        let isGameCreator = false;
+        let gamePassword = null;
+
+        // --- 初始化显示 ---
+        document.getElementById('display-total').innerText = TOTAL_AMOUNT;
+        document.getElementById('display-people').innerText = TOTAL_PEOPLE;
+        lucide.createIcons();
+
+        // --- 检查 Firebase 初始化状态 ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (!window.firebaseDB) {
+                    console.warn('Firebase 尚未初始化，请检查网络连接');
+                } else {
+                    console.log('Firebase 初始化成功');
+                }
+            }, 1000);
+        });
+
+        // --- 核心算法 ---
+        function generateEnvelopes(totalAmount, totalPeople) {
+            let remainAmount = totalAmount;
+            let remainPeople = totalPeople;
+            const result = [];
+
+            for (let i = 0; i < totalPeople - 1; i++) {
+                const safeMax = remainAmount - (remainPeople - 1);
+                const meanMax = Math.floor((remainAmount / remainPeople) * 2);
+                const max = Math.min(safeMax, meanMax);
+                
+                let amount = 1;
+                if (max > 1) {
+                    amount = Math.floor(Math.random() * (max - 1)) + 1;
+                }
+                
+                result.push(amount);
+                remainAmount -= amount;
+                remainPeople--;
+            }
+            result.push(remainAmount);
+
+            // Fisher-Yates 洗牌
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [result[i], result[j]] = [result[j], result[i]];
+            }
+            return result;
+        }
+
+        // --- 游戏选择流程 ---
+        function showCreateGame() {
+            document.getElementById('game-selection-screen').classList.add('hidden');
+            document.getElementById('create-game-screen').classList.remove('hidden');
+            document.getElementById('create-password').value = '';
+        }
+
+        function showJoinGame() {
+            document.getElementById('game-selection-screen').classList.add('hidden');
+            document.getElementById('join-game-screen').classList.remove('hidden');
+            document.getElementById('join-password').value = '';
+            document.getElementById('join-error').classList.add('hidden');
+        }
+
+        function backToSelection() {
+            document.getElementById('create-game-screen').classList.add('hidden');
+            document.getElementById('join-game-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-selection-screen').classList.remove('hidden');
+        }
+
+        // --- 等待 Firebase 初始化 ---
+        function waitForFirebase() {
+            return new Promise((resolve, reject) => {
+                if (window.firebaseDB) {
+                    resolve(window.firebaseDB);
+                    return;
+                }
+                
+                let attempts = 0;
+                const checkInterval = setInterval(() => {
+                    attempts++;
+                    if (window.firebaseDB) {
+                        clearInterval(checkInterval);
+                        resolve(window.firebaseDB);
+                    } else if (attempts > 50) { // 等待最多5秒
+                        clearInterval(checkInterval);
+                        reject(new Error('Firebase 初始化超时'));
+                    }
+                }, 100);
+            });
+        }
+
+        // --- 创建游戏 ---
+        async function createGame() {
+            const password = document.getElementById('create-password').value.trim();
+            if (!password) {
+                alert('Sila masukkan kata laluan!');
+                return;
+            }
+
+            // 显示加载状态
+            const createBtn = document.getElementById('create-btn');
+            const originalText = createBtn.innerHTML;
+            createBtn.disabled = true;
+            createBtn.innerHTML = 'Sedang mencipta...';
+
+            try {
+                // 等待 Firebase 初始化
+                const firebaseDB = await waitForFirebase();
+                const { database, ref, set, get } = firebaseDB;
+                
+                // 生成游戏ID
+                const gameId = 'game_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                
+                // 检查密码是否已存在
+                const passwordRef = ref(database, 'games_by_password/' + password);
+                const snapshot = await get(passwordRef);
+                
+                if (snapshot.exists()) {
+                    alert('Kata laluan ini sudah digunakan! Sila pilih kata laluan lain.');
+                    createBtn.disabled = false;
+                    createBtn.innerHTML = originalText;
+                    return;
+                }
+
+                // 创建游戏数据
+                const gameData = {
+                    password: password,
+                    createdAt: Date.now(),
+                    creatorId: gameId, // 用于识别创建者
+                    envelopes: [],
+                    openedRecords: [],
+                    status: 'waiting', // waiting, playing, finished
+                    totalAmount: TOTAL_AMOUNT,
+                    totalPeople: TOTAL_PEOPLE
+                };
+
+                // 保存游戏数据
+                console.log('正在保存游戏数据到数据库...');
+                console.log('游戏ID:', gameId);
+                console.log('游戏数据:', gameData);
+                
+                await set(ref(database, 'games/' + gameId), gameData);
+                console.log('✅ 游戏数据已保存到 games/' + gameId);
+                
+                await set(passwordRef, gameId); // 密码到游戏ID的映射
+                console.log('✅ 密码映射已保存');
+
+                // 设置当前游戏状态
+                currentGameId = gameId;
+                isGameCreator = true;
+                gamePassword = password;
+
+                // 跳转到准备界面
+                document.getElementById('create-game-screen').classList.add('hidden');
+                document.getElementById('start-screen').classList.remove('hidden');
+                
+                // 监听游戏数据变化
+                setupGameListener();
+            } catch (error) {
+                console.error('创建游戏失败:', error);
+                console.error('错误代码:', error.code);
+                console.error('错误消息:', error.message);
+                console.error('完整错误:', error);
+                
+                let errorMsg = 'Gagal mencipta permainan. ';
+                
+                if (error.code === 'PERMISSION_DENIED') {
+                    errorMsg += 'Tiada kebenaran. Sila semak peraturan keselamatan Firebase Database.';
+                } else if (error.code === 'UNAVAILABLE') {
+                    errorMsg += 'Pangkalan data tidak tersedia. Sila semak sambungan internet.';
+                } else if (error.message) {
+                    errorMsg += error.message;
+                } else {
+                    errorMsg += 'Sila cuba lagi atau semak konsol untuk butiran lanjut.';
+                }
+                
+                alert(errorMsg);
+                createBtn.disabled = false;
+                createBtn.innerHTML = originalText;
+            }
+        }
+
+        // --- 加入游戏 ---
+        async function joinGame() {
+            const password = document.getElementById('join-password').value.trim();
+            if (!password) {
+                alert('Sila masukkan kata laluan!');
+                return;
+            }
+
+            try {
+                // 等待 Firebase 初始化
+                const firebaseDB = await waitForFirebase();
+                const { database, ref, get } = firebaseDB;
+                
+                // 查找游戏ID
+                const passwordRef = ref(database, 'games_by_password/' + password);
+                const snapshot = await get(passwordRef);
+                
+                if (!snapshot.exists()) {
+                    document.getElementById('join-error').classList.remove('hidden');
+                    return;
+                }
+
+                const gameId = snapshot.val();
+                
+                // 验证游戏是否存在
+                const gameRef = ref(database, 'games/' + gameId);
+                const gameSnapshot = await get(gameRef);
+                
+                if (!gameSnapshot.exists()) {
+                    document.getElementById('join-error').classList.remove('hidden');
+                    return;
+                }
+
+                // 设置当前游戏状态
+                currentGameId = gameId;
+                isGameCreator = false;
+                gamePassword = password;
+
+                // 加载游戏数据
+                const gameData = gameSnapshot.val();
+                if (gameData.envelopes && gameData.envelopes.length > 0) {
+                    envelopes = gameData.envelopes;
+                }
+                if (gameData.openedRecords && gameData.openedRecords.length > 0) {
+                    openedRecords = gameData.openedRecords;
+                }
+
+                // 跳转到准备界面或游戏界面
+                document.getElementById('join-game-screen').classList.add('hidden');
+                
+                if (gameData.status === 'waiting') {
+                    document.getElementById('start-screen').classList.remove('hidden');
+                } else {
+                    document.getElementById('start-screen').classList.add('hidden');
+                    document.getElementById('game-screen').classList.remove('hidden');
+                    document.getElementById('game-screen').classList.add('flex');
+                    updateUI();
+                }
+                
+                // 监听游戏数据变化
+                setupGameListener();
+            } catch (error) {
+                console.error('加入游戏失败:', error);
+                alert('Gagal menyertai permainan. Sila cuba lagi.');
+            }
+        }
+
+        // --- 设置游戏监听器 ---
+        async function setupGameListener() {
+            if (!currentGameId) return;
+            
+            try {
+                const firebaseDB = await waitForFirebase();
+                const { database, ref, onValue } = firebaseDB;
+            const gameRef = ref(database, 'games/' + currentGameId);
+            
+            onValue(gameRef, (snapshot) => {
+                const gameData = snapshot.val();
+                if (gameData) {
+                    if (gameData.envelopes && gameData.envelopes.length > 0) {
+                        envelopes = gameData.envelopes;
+                    }
+                    if (gameData.openedRecords && gameData.openedRecords.length > 0) {
+                        openedRecords = gameData.openedRecords;
+                    }
+                    
+                    // 如果游戏正在进行，更新UI
+                    if (gameData.status === 'playing' || gameData.status === 'finished') {
+                        if (document.getElementById('game-screen').classList.contains('hidden')) {
+                            document.getElementById('start-screen').classList.add('hidden');
+                            document.getElementById('game-screen').classList.remove('hidden');
+                            document.getElementById('game-screen').classList.add('flex');
+                        }
+                        updateUI();
+                    }
+                }
+            });
+            } catch (error) {
+                console.error('设置监听器失败:', error);
+            }
+        }
+
+        // --- 游戏流程控制 ---
+        async function startGame() {
+            envelopes = generateEnvelopes(TOTAL_AMOUNT, TOTAL_PEOPLE);
+            openedRecords = [];
+            isOpening = false;
+            
+            // 保存到数据库
+            await saveGameToDatabase();
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('game-screen').classList.add('flex');
+            
+            // 显示重置按钮（仅创建者）
+            if (isGameCreator) {
+                document.getElementById('reset-btn').classList.remove('hidden');
+            }
+            
+            updateUI();
+        }
+
+        async function resetGame() {
+            if (!isGameCreator) {
+                alert('Hanya pencipta permainan boleh mula semula!');
+                return;
+            }
+            
+            if(confirm("Adakah anda pasti mahu mula semula?")) {
+                envelopes = [];
+                openedRecords = [];
+                isOpening = false;
+                
+                // 更新数据库
+                await saveGameToDatabase();
+                
+                document.getElementById('start-screen').classList.remove('hidden');
+                document.getElementById('game-screen').classList.add('hidden');
+                document.getElementById('game-screen').classList.remove('flex');
+                document.getElementById('finished-view').classList.add('hidden');
+                document.getElementById('playing-view').classList.remove('hidden');
+            }
+        }
+
+        // --- 保存游戏数据到数据库 ---
+        async function saveGameToDatabase() {
+            if (!currentGameId) return;
+            
+            try {
+                const firebaseDB = await waitForFirebase();
+                const { database, ref, update } = firebaseDB;
+                const gameRef = ref(database, 'games/' + currentGameId);
+                
+                const status = envelopes.length === 0 && !isOpening ? 'finished' : 
+                              (envelopes.length < TOTAL_PEOPLE ? 'playing' : 'waiting');
+                
+                await update(gameRef, {
+                    envelopes: envelopes,
+                    openedRecords: openedRecords,
+                    status: status,
+                    lastUpdated: Date.now()
+                });
+            } catch (error) {
+                console.error('保存游戏数据失败:', error);
+            }
+        }
+
+        // --- UI 更新逻辑 ---
+        function updateUI() {
+            const select = document.getElementById('name-selector');
+            const currentSelected = select.value;
+            
+            // 1. 更新下拉菜单
+            select.innerHTML = '<option value="" disabled selected>Siapa anda?</option>';
+            const takenNames = openedRecords.map(r => r.name);
+            const availableNames = ALL_NAMES.filter(n => !takenNames.includes(n));
+            
+            availableNames.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.text = name;
+                opt.className = "bg-red-800 text-white";
+                select.appendChild(opt);
+            });
+
+            // 2. 更新剩余数量
+            document.getElementById('remain-count').innerText = envelopes.length;
+
+            // 3. 更新统计
+            document.getElementById('record-count').innerText = `${openedRecords.length}/${TOTAL_PEOPLE}`;
+            const totalDist = openedRecords.reduce((sum, r) => sum + r.amount, 0);
+            document.getElementById('distributed-amount').innerText = totalDist;
+
+            // 4. 更新列表
+            renderList();
+
+            // 5. 检查是否结束
+            if (envelopes.length === 0 && !isOpening) {
+                document.getElementById('playing-view').classList.add('hidden');
+                document.getElementById('finished-view').classList.remove('hidden');
+            } else {
+                document.getElementById('playing-view').classList.remove('hidden');
+                document.getElementById('finished-view').classList.add('hidden');
+            }
+            
+            // 重新渲染图标
+            lucide.createIcons();
+        }
+
+        function renderList() {
+            const listEl = document.getElementById('record-list');
+            if (openedRecords.length === 0) {
+                listEl.innerHTML = '<li class="text-center text-gray-400 text-sm italic mt-10">Belum ada rekod...</li>';
+                return;
+            }
+
+            // 找出最大金额
+            const maxAmount = Math.max(...openedRecords.map(r => r.amount));
+
+            let html = '';
+            openedRecords.forEach(record => {
+                const isLuckiest = (envelopes.length === 0) && (record.amount === maxAmount);
+                const initial = record.name.charAt(0).toUpperCase();
+                
+                html += `
+                <li class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 animate-pop-in">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                            ${initial}
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-gray-800 text-sm">${record.name}</span>
+                            ${isLuckiest ? `<span class="text-[10px] text-yellow-600 flex items-center font-bold"><i data-lucide="trophy" class="w-3 h-3 mr-1"></i> Juara</span>` : ''}
+                        </div>
+                    </div>
+                    <span class="font-bold text-lg ${isLuckiest ? 'text-red-600' : 'text-gray-900'}">RM ${record.amount}</span>
+                </li>`;
+            });
+            listEl.innerHTML = html;
+        }
+
+        // --- 交互动作 ---
+        function clearError() {
+            document.getElementById('error-msg').classList.add('hidden');
+        }
+
+        async function openEnvelope() {
+            const select = document.getElementById('name-selector');
+            const name = select.value;
+
+            if (!name) {
+                document.getElementById('error-msg').classList.remove('hidden');
+                return;
+            }
+            if (envelopes.length === 0) return;
+
+            // 开始动画状态
+            isOpening = true;
+            document.getElementById('name-selector').disabled = true;
+            document.getElementById('open-btn').classList.add('hidden');
+            document.getElementById('rolling-display').classList.remove('hidden');
+            document.getElementById('rolling-display').classList.add('flex');
+            document.getElementById('bg-pattern').classList.remove('opacity-20');
+            document.getElementById('bg-pattern').classList.add('opacity-50');
+            
+            // 激活背景动画
+            document.getElementById('action-card').classList.add('animate-intense-heartbeat', 'bg-red-700', 'border-yellow-400');
+            document.getElementById('action-card').classList.add('animate-flash-bg');
+
+            // 滚动数字
+            rollInterval = setInterval(() => {
+                document.getElementById('rolling-num').innerText = Math.floor(Math.random() * 99) + 1;
+            }, 40);
+
+            // 2.5秒后开奖
+            setTimeout(async () => {
+                clearInterval(rollInterval);
+                const amount = envelopes.shift(); // 取出第一个红包
+                
+                const newRecord = {
+                    id: Date.now(),
+                    name: name,
+                    amount: amount,
+                    timestamp: Date.now()
+                };
+                
+                openedRecords.unshift(newRecord); // 加到记录顶部
+
+                // 保存到数据库
+                await saveGameToDatabase();
+
+                // 恢复 UI 状态
+                isOpening = false;
+                document.getElementById('name-selector').disabled = false;
+                document.getElementById('name-selector').value = ""; // 重置选择
+                document.getElementById('open-btn').classList.remove('hidden');
+                document.getElementById('rolling-display').classList.add('hidden');
+                document.getElementById('rolling-display').classList.remove('flex');
+                
+                document.getElementById('bg-pattern').classList.add('opacity-20');
+                document.getElementById('bg-pattern').classList.remove('opacity-50');
+                
+                document.getElementById('action-card').classList.remove('animate-intense-heartbeat', 'bg-red-700', 'border-yellow-400');
+                document.getElementById('action-card').classList.remove('animate-flash-bg');
+
+                updateUI();
+                showModal(newRecord);
+            }, 2500);
+        }
+
+        function showModal(record) {
+            document.getElementById('modal-name').innerText = record.name;
+            document.getElementById('modal-amount').innerText = record.amount;
+            document.getElementById('result-modal').classList.remove('hidden');
         }
 
         function closeModal() {
-            document.getElementById('modal-overlay').style.display = 'none';
+            document.getElementById('result-modal').classList.add('hidden');
         }
-
-        function init() {
-            const container = document.getElementById('canvas-container');
-
-            scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x000000, 0.0008);
-
-            // 添加灯光以展示立体感
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-            scene.add(ambientLight);
-
-            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
-            dirLight.position.set(100, 200, 300);
-            scene.add(dirLight);
-
-            const pointLight = new THREE.PointLight(0xFF1493, 1, 1000);
-            pointLight.position.set(0, 0, 200);
-            scene.add(pointLight);
-
-            camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 100, 6000);
-            camera.position.z = 1000;
-
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setPixelRatio(window.devicePixelRatio);
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            container.appendChild(renderer.domElement);
-
-            rootGroup = new THREE.Group();
-            scene.add(rootGroup);
-
-            // 1. 加载 3D 字体并创建实体字
-            loadSolidText("E-Best");
-
-            // 2. 创建粒子系统（作为爆炸后的形态），初始隐藏
-            createParticleSystem("E-Best");
-
-            // 3. 初始化名字锚点
-            initNameAnchors();
-
-            window.addEventListener('resize', onWindowResize, false);
-            
-            // 交互事件
-            document.addEventListener('mousedown', onPointerDown, false);
-            document.addEventListener('touchstart', onPointerDown, false);
-            document.addEventListener('mousemove', onPointerMove, false);
-            document.addEventListener('touchmove', onPointerMove, false);
-            document.addEventListener('mouseup', onPointerUp, false);
-            document.addEventListener('touchend', onPointerUp, false);
-
-            animate();
-        }
-
-        function getCircleTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 32;
-            canvas.height = 32;
-            const ctx = canvas.getContext('2d');
-            const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-            gradient.addColorStop(0, 'rgba(255,255,255,1)');
-            gradient.addColorStop(0.4, 'rgba(255,255,255,0.5)');
-            gradient.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, 32, 32);
-            const texture = new THREE.Texture(canvas);
-            texture.needsUpdate = true;
-            return texture;
-        }
-
-        // --- 加载 3D 字体 (立体字) ---
-        function loadSolidText(textString) {
-            const loader = new THREE.FontLoader();
-            // 使用 helvetiker 字体
-            loader.load('https://unpkg.com/three@0.128.0/examples/fonts/helvetiker_bold.typeface.json', function (font) {
-                
-                const geometry = new THREE.TextGeometry(textString, {
-                    font: font,
-                    size: 160,       // 字体大小
-                    height: 40,      // 厚度（立体感）
-                    curveSegments: 12,
-                    bevelEnabled: true,
-                    bevelThickness: 5,
-                    bevelSize: 3,
-                    bevelOffset: 0,
-                    bevelSegments: 5
-                });
-
-                geometry.center(); // 居中
-
-                const material = new THREE.MeshPhongMaterial({ 
-                    color: 0xFF1493, // 深粉色
-                    specular: 0x555555,
-                    shininess: 30,
-                    flatShading: false
-                });
-
-                solidTextMesh = new THREE.Mesh(geometry, material);
-                rootGroup.add(solidTextMesh);
-                
-                // 隐藏 Loading 提示
-                document.getElementById('loading').style.display = 'none';
-            }, undefined, function(err) {
-                console.error("Font load error", err);
-                document.getElementById('loading').innerText = "Font Error";
-            });
-        }
-
-        function initNameAnchors() {
-            const layer = document.getElementById('names-layer');
-            const radius = window.innerWidth < 768 ? 450 : 600; 
-
-            const count = names.length;
-            const goldenRatio = (1 + Math.sqrt(5)) / 2;
-
-            for (let i = 0; i < count; i++) {
-                const theta = 2 * Math.PI * i / goldenRatio;
-                const phi = Math.acos(1 - 2 * (i + 0.5) / count);
-
-                const x = radius * Math.cos(theta) * Math.sin(phi);
-                const y = radius * Math.sin(theta) * Math.sin(phi);
-                const z = radius * Math.cos(phi);
-
-                const anchor = new THREE.Object3D();
-                anchor.position.set(x, y, z);
-                rootGroup.add(anchor);
-
-                const el = document.createElement('div');
-                el.className = 'floating-name';
-                el.innerText = names[i];
-                el.onclick = (e) => {
-                    e.stopPropagation(); 
-                    showGreeting(names[i]);
-                };
-                layer.appendChild(el);
-
-                nameObjects.push({ anchor: anchor, element: el });
-            }
-        }
-
-        // --- 创建粒子系统 (爆炸后的去向) ---
-        function createParticleSystem(text) {
-            // 我们依然使用 Canvas 方法来生成“文本形状”的粒子位置，
-            // 这样粒子出现时可以大概对应文本的位置，然后飞向球体
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = 1200; 
-            canvas.height = 400; 
-
-            ctx.font = 'bold 150px Arial';
-            ctx.fillStyle = 'white';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-
-            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const data = imageData.data;
-
-            const geometry = new THREE.BufferGeometry();
-            const points = [];
-            const colors = [];
-            
-            const step = 4; // 稍微稀疏一点，因为我们主要看球体
-            const colorObj = new THREE.Color();
-
-            // 生成文本形状的粒子（爆炸起点）
-            for (let y = 0; y < canvas.height; y += step) {
-                for (let x = 0; x < canvas.width; x += step) {
-                    const index = (y * canvas.width + x) * 4;
-                    if (data[index + 3] > 128) {
-                         // 在一定厚度内随机分布
-                         const pX = (x - canvas.width / 2) * 5;
-                         const pY = -(y - canvas.height / 2) * 5;
-                         const pZ = (Math.random() * 60 - 30); 
-                         points.push(pX, pY, pZ);
-
-                         if (Math.random() > 0.6) {
-                             colorObj.setHex(0xFF1493); 
-                         } else if (Math.random() > 0.8) {
-                             colorObj.setHex(0xFF69B4); 
-                         } else {
-                             colorObj.setHex(0xFFFFFF); 
-                         }
-                         colors.push(colorObj.r, colorObj.g, colorObj.b);
-                    }
-                }
-            }
-
-            const particleCount = points.length / 3;
-            const currentPositions = new Float32Array(points); // 初始位置（文本形状）
-            spherePositions = new Float32Array(points.length); // 目标位置（球体）
-
-            const radius = window.innerWidth < 768 ? 500 : 650; 
-
-            // 计算球体目标位置
-            for (let i = 0; i < particleCount; i++) {
-                const phi = Math.acos(-1 + (2 * i) / particleCount); 
-                const theta = Math.sqrt(particleCount * Math.PI) * phi; 
-                const r = radius + (Math.random() - 0.5) * 150; 
-
-                spherePositions[i * 3] = r * Math.cos(theta) * Math.sin(phi);
-                spherePositions[i * 3 + 1] = r * Math.sin(theta) * Math.sin(phi);
-                spherePositions[i * 3 + 2] = r * Math.cos(phi);
-            }
-
-            geometry.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
-            geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(colors), 3));
-            
-            const material = new THREE.PointsMaterial({
-                size: 8,
-                sizeAttenuation: true,
-                map: getCircleTexture(),
-                alphaTest: 0.1,
-                transparent: true,
-                opacity: 0.9,
-                vertexColors: true,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-
-            particles = new THREE.Points(geometry, material);
-            particles.visible = false; // 初始状态隐藏粒子
-            rootGroup.add(particles);
-            particleGeometry = geometry;
-        }
-
-        // --- 交互逻辑 ---
-        function onPointerDown(event) {
-            isDragging = true;
-            const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-            const clientY = event.touches ? event.touches[0].clientY : event.clientY;
-            previousMousePosition = { x: clientX, y: clientY };
-            touchStartTime = new Date().getTime();
-        }
-
-        function onPointerMove(event) {
-            if (!isDragging) return;
-            const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-            const clientY = event.touches ? event.touches[0].clientY : event.clientY;
-            const deltaMove = { x: clientX - previousMousePosition.x, y: clientY - previousMousePosition.y };
-
-            // 旋转整个组
-            rootGroup.rotation.y += deltaMove.x * 0.005;
-            rootGroup.rotation.x += deltaMove.y * 0.005;
-
-            previousMousePosition = { x: clientX, y: clientY };
-        }
-
-        function onPointerUp(event) {
-            isDragging = false;
-            
-            // 判断是否是点击（按下和抬起时间短，且移动距离小）
-            const touchEndTime = new Date().getTime();
-            const timeDiff = touchEndTime - touchStartTime;
-            
-            // 如果是快速点击 (Tap) 且尚未爆炸
-            if (timeDiff < 300 && !isExploded) {
-                morphToSphere();
-            }
-        }
-
-        function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-
-        // --- 变形动画核心 ---
-        function morphToSphere() {
-            if (isExploded) return;
-            isExploded = true;
-            document.getElementById('instruction').style.display = 'none';
-
-            // 1. 隐藏实体字
-            if (solidTextMesh) {
-                solidTextMesh.visible = false;
-            }
-
-            // 2. 显示粒子
-            if (particles) {
-                particles.visible = true;
-            }
-
-            // 3. 延迟显示名字标签
-            setTimeout(() => {
-                nameObjects.forEach(obj => {
-                    obj.element.style.opacity = '1';
-                });
-            }, 800);
-        }
-
-        function updateNamePositions() {
-            if (!isExploded) return;
-
-            const tempV = new THREE.Vector3();
-            const canvas = renderer.domElement;
-
-            nameObjects.forEach(obj => {
-                obj.anchor.getWorldPosition(tempV);
-                tempV.project(camera);
-
-                const x = (tempV.x * .5 + .5) * canvas.clientWidth;
-                const y = (tempV.y * -.5 + .5) * canvas.clientHeight;
-
-                obj.element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0)`;
-
-                if (tempV.z > 1) {
-                    obj.element.style.display = 'none';
-                } else {
-                    obj.element.style.display = 'block';
-                    // 根据深度调整透明度和层级
-                    const opacity = 1 - (tempV.z * 0.5); 
-                    obj.element.style.opacity = Math.max(0.3, Math.min(1, opacity));
-                    obj.element.style.zIndex = Math.floor((1 - tempV.z) * 100);
-                }
-            });
-        }
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            if (isExploded) {
-                // 粒子插值移动：从当前位置飞向球体位置
-                const positions = particleGeometry.attributes.position.array;
-                const count = particleGeometry.attributes.position.count;
-                const speed = 0.04; // 爆炸速度
-
-                for (let i = 0; i < count; i++) {
-                    const ix = i * 3;
-                    positions[ix] += (spherePositions[ix] - positions[ix]) * speed;
-                    positions[ix+1] += (spherePositions[ix+1] - positions[ix+1]) * speed;
-                    positions[ix+2] += (spherePositions[ix+2] - positions[ix+2]) * speed;
-                }
-                particleGeometry.attributes.position.needsUpdate = true;
-
-                // 爆炸后持续自转
-                rootGroup.rotation.y += 0.002; 
-            } else {
-                // 爆炸前缓慢展示立体字
-                if (!isDragging) {
-                    rootGroup.rotation.y += 0.005; 
-                }
-            }
-
-            updateNamePositions();
-            renderer.render(scene, camera);
-        }
-
-        init();
 
     </script>
 </body>
